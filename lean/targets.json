@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "97cbfc6e0d34196de3ccb5a9e2508cda4eafb4c3ed521c8ceae834ef3af002bd",
-      "source": {
-        "revision": "4195d956906b72216f403abcf56e7080bed3f8ab",
-        "path": "README.md",
-        "sha256": "3041a20ba4dc59b2c98f73d28e5a9b15feda9a3834f716ad022309a35674a7c9",
-        "authors": [
-          "Michael De Vlieger"
-        ],
-        "locator": "OEIS A326406, revision 34, line 14, Michael De Vlieger’s square plot of a million terms, with the rule on lines 5 to 9 and the labels on lines 17 to 23",
-        "prior_credit": "Michael De Vlieger supplied both square plots for Witold Tatkiewicz’s sequence A326406. The larger plot gives the data for this question."
-      },
       "reading": {
         "en": {
           "statement": "Number rows downwards and columns to the right, both starting at $0$. For the cell $(r,c)$ let $d=r+c$. Write the label\n$$L(r,c)=\\frac{d(d+1)}{2}+1+\\begin{cases}c& d\\equiv 0\\pmod 2,\\\\r& d\\equiv 1\\pmod 2.\\end{cases}$$\nThis puts $1$ at the upper left and reverses direction on successive antidiagonals.\n\nFor a prime label $n$, set $a(n)=-1$. For any other label, including $1$, let $a(n)$ count the neighbours whose original labels are prime. Two different cells are neighbours when their row and column numbers each differ by at most one. This includes diagonal neighbours and counts only cells of the grid.\n\nMichael De Vlieger’s square plot in line 14 of A326406 gives a value for each of the first $1000$ rows and $1000$ columns. Read a pixel at column $c$ and row $r$ from the upper left, without rescaling. The sixteen-bit levels $0,65535,58982,52428,45875,39321$ denote $-1,0,1,2,3,4$, respectively. The claim is that for every $0\\le r,c<1000$ this value equals $a(L(r,c))$. The last cell has label $1998001$ and value $1$. Prime neighbours beyond the right or lower edge of the picture still count.\n\nThe accompanying file records the square by its black pixels and the values along its right and bottom edges. The remaining clues count the adjacent black pixels. This representation preserves the full square, including zeros.",
@@ -35,7 +23,43 @@
           "title": "De Vlieger 的百万格素数邻格图",
           "value": "正方形图记录一百万个格值，覆盖范围超出了三角形附表。它既检验反对角线方向的交替，又包括依赖图外邻格的格值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Rows and columns run from zero through 999 in the image only. The rule on original labels uses all nonnegative coordinates. No wraparound or padding is applied. The upper left corner has clue three. The last pixel has clue one.",
+        "correspondence": {
+          "conclusion": "Every decoded value of the square matches the prime neighbour rule.",
+          "correspondence": "The rule uses the alternating label formula, excludes the centre and clips the neighbourhood only at zero. The other side of the equality decodes the picture without using a prime oracle. Read the black markers in row order. Omit sites whose labels have a proper divisor in the eleven listed primes. All omitted pixels were checked to be nonblack. For each remaining site one bit says whether the pixel is black. The alphabet is shown in plotBits with indices starting at zero. Each character gives six bits, least significant first. There are 152883 retained sites and 25481 characters. The zip ignores the three unused high bits of the last character. For rows zero through 998 the rightmost pixels come first in plotEdge. The whole last row follows from left to right. Stars encode black and digits give clues. All 1999 indices are in range. The fallback value minus two would signal missing data. For other pixels test the black marker, then count black neighbours in the three by three window. A coordinate one less than zero is excluded before subtraction. The stored values reproduce the entire grayscale raster.",
+          "definitions": "Rows and columns range over all nonnegative integers. Sequence indices are the original positive labels. Neighbours are tested before any labels are replaced.",
+          "hypotheses": "The first thousand rows and columns of the nonnegative quadrant.",
+          "reviewer": "site-review-3LYxi1yRVS76RJzByqfbAce7DrHOAhYxfkfLD6P_xZw",
+          "scope": "Rows and columns run from zero through 999 in the image only. The rule on original labels uses all nonnegative coordinates. No wraparound or padding is applied. The upper left corner has clue three. The last pixel has clue one.",
+          "source_statement": "Number rows downwards and columns to the right, both starting at $0$. For the cell $(r,c)$ let $d=r+c$. Write the label\n$$L(r,c)=\\frac{d(d+1)}{2}+1+\\begin{cases}c& d\\equiv 0\\pmod 2,\\\\r& d\\equiv 1\\pmod 2.\\end{cases}$$\nThis puts $1$ at the upper left and reverses direction on successive antidiagonals.\n\nFor a prime label $n$, set $a(n)=-1$. For any other label, including $1$, let $a(n)$ count the neighbours whose original labels are prime. Two different cells are neighbours when their row and column numbers each differ by at most one. This includes diagonal neighbours and counts only cells of the grid.\n\nMichael De Vlieger’s square plot in line 14 of A326406 gives a value for each of the first $1000$ rows and $1000$ columns. Read a pixel at column $c$ and row $r$ from the upper left, without rescaling. The sixteen-bit levels $0,65535,58982,52428,45875,39321$ denote $-1,0,1,2,3,4$, respectively. The claim is that for every $0\\le r,c<1000$ this value equals $a(L(r,c))$. The last cell has label $1998001$ and value $1$. Prime neighbours beyond the right or lower edge of the picture still count.\n\nThe accompanying file records the square by its black pixels and the values along its right and bottom edges. The remaining clues count the adjacent black pixels. This representation preserves the full square, including zeros."
+        },
+        "dependencies": "Natural numbers, primality, finite sets, lists, characters, bits and integers.",
+        "domains": "Rows and columns range over all nonnegative integers. Sequence indices are the original positive labels. Neighbours are tested before any labels are replaced.",
+        "evidence": {
+          "audit_sha256": "1b5447e9392e4686e405fa5f1436394446be86e941f29a0dd4b5e220c1e03102",
+          "owner_pull_request": 1,
+          "proposal_sha256": "58c24f19f081a52bd5e1aec337f8420fe453b09bbb29bb0b1a71e59ac9661611"
+        },
+        "nonvacuity": "The square includes the corner with label one and both axes.",
+        "preparer": "site-publication-4195d956906b72216f403abcf56e7080bed3f8ab",
+        "reviewer": "site-review-3LYxi1yRVS76RJzByqfbAce7DrHOAhYxfkfLD6P_xZw",
+        "source_sha256": "3041a20ba4dc59b2c98f73d28e5a9b15feda9a3834f716ad022309a35674a7c9",
+        "target_digest": "97cbfc6e0d34196de3ccb5a9e2508cda4eafb4c3ed521c8ceae834ef3af002bd"
+      },
+      "source": {
+        "authors": [
+          "Michael De Vlieger"
+        ],
+        "locator": "OEIS A326406, revision 34, line 14, Michael De Vlieger’s square plot of a million terms, with the rule on lines 5 to 9 and the labels on lines 17 to 23",
+        "path": "README.md",
+        "prior_credit": "Michael De Vlieger supplied both square plots for Witold Tatkiewicz’s sequence A326406. The larger plot gives the data for this question.",
+        "revision": "4195d956906b72216f403abcf56e7080bed3f8ab",
+        "sha256": "3041a20ba4dc59b2c98f73d28e5a9b15feda9a3834f716ad022309a35674a7c9"
+      },
+      "state": "ready",
+      "target_digest": "97cbfc6e0d34196de3ccb5a9e2508cda4eafb4c3ed521c8ceae834ef3af002bd"
     }
   }
 }
